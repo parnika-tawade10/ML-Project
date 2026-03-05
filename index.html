@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Credit Risk Scoring</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>AI Credit Risk Scoring System</h1>
+    <form action="/predict" method="post">
+        <input type="number" name="age" placeholder="Age" required>
+        <input type="number" name="income" placeholder="Annual Income" required>
+        <input type="number" name="loan_amount" placeholder="Loan Amount" required>
+        <input type="number" name="loan_duration" placeholder="Loan Duration (Months)" required>
+
+        <select name="credit_history">
+            <option value="1">Good Credit History</option>
+            <option value="0">Bad Credit History</option>
+        </select>
+
+        <select name="employment_type">
+            <option value="0">Salaried</option>
+            <option value="1">Self Employed</option>
+        </select>
+
+        <button type="submit">Predict Risk</button>
+    </form>
+</div>
+</body>
+</html>

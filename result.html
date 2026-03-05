@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Prediction Result</h1>
+
+    <h2>{{ risk_level }}</h2>
+    <p>Confidence Score: {{ probability }}%</p>
+
+    <canvas id="riskChart" width="300" height="200"></canvas>
+
+    <br>
+    <a href="/predict">Check Another</a>
+</div>
+
+<script>
+    // Convert Jinja variable safely to JS number
+    var probability = parseFloat("{{ probability }}");
+
+    const ctx = document.getElementById('riskChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Risk Probability'],
+            datasets: [{
+                label: 'Risk %',
+                data: [probability],
+                backgroundColor: 'rgba(255, 99, 132, 0.6)'
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
